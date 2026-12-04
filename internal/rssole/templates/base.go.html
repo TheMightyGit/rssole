@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <title>RSSOLE</title>
-  <script src="/libs/htmx.min.js"></script>
+  <script src="libs/htmx.min.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="/libs/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/libs/bootstrap-icons.css">
-  <link rel="icon" href="/libs/favicon.svg" type="image/svg+xml">
+  <link href="libs/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="libs/bootstrap-icons.css">
+  <link rel="icon" href="libs/favicon.svg" type="image/svg+xml">
   <style>
 .accordion-body {
   background-color: #eeeeee;
@@ -32,7 +32,7 @@
       <div class="d-flex">
         <div class="pe-1">
           <button
-            hx-get="/settings"
+            hx-get="settings"
             hx-target="#items"
             hx-swap="innerHTML show:#items:top"
             class="btn btn-light p-1 text-nowrap">
@@ -41,7 +41,7 @@
         </div>
         <div class="ps-1">
           <button
-            hx-get="/crudfeed"
+            hx-get="crudfeed"
             hx-target="#items"
             hx-swap="innerHTML show:#items:top"
             class="btn btn-light p-1 text-nowrap">
@@ -55,7 +55,7 @@
 
       <hr class="p-0 m-0" />
 
-      <div hx-get="/feeds" hx-trigger="load" hx-swap="outerHTML" id="feeds">
+      <div hx-get="feeds" hx-trigger="load" hx-swap="outerHTML" id="feeds">
         {{template "components/spinner" .}}
       </div>
 
@@ -68,6 +68,6 @@
   </div>
 </div>
 
-<script src="/libs/bootstrap.bundle.min.js"></script>
+<script src="libs/bootstrap.bundle.min.js"></script>
 </body>
 </html>

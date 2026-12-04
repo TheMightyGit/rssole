@@ -13,7 +13,7 @@
 </ul>
 
 <div class="tab-content">
-  <form role="tabpanel" id="rss" class="tab-pane {{if .}}{{if .Scrape}}{{else}}active{{end}}{{else}}active{{end}}" hx-post="/crudfeed" hx-target="#items">
+  <form role="tabpanel" id="rss" class="tab-pane {{if .}}{{if .Scrape}}{{else}}active{{end}}{{else}}active{{end}}" hx-post="crudfeed" hx-target="#items">
     <div>
       <label for="formUrl" class="text-primary"><b>Feed URL</b></label>
       <input type="text" class="form-control" id="formUrl" name="url" value="{{if .}}{{.URL}}{{end}}">
@@ -44,7 +44,7 @@
     {{end}}
   </form>
 
-  <form role="tabpanel" id="scrape" class="tab-pane {{if .}}{{if .Scrape}}active{{end}}{{end}}" hx-post="/crudfeed" hx-target="#items">
+  <form role="tabpanel" id="scrape" class="tab-pane {{if .}}{{if .Scrape}}active{{end}}{{end}}" hx-post="crudfeed" hx-target="#items">
     <div>
       <label for="formUrl" class="text-primary"><b>Website Homepage</b></label>
       <input type="text" class="form-control" id="formUrl" name="url" value="{{if .}}{{.URL}}{{end}}">

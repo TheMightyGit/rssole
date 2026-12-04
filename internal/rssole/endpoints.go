@@ -45,6 +45,7 @@ func (s *Service) feedlistCommon(w http.ResponseWriter, selected string, logger 
 	}
 }
 
+/*
 func (s *Service) feedsNotModified(req *http.Request) bool {
 	// make precision equal for test
 	lastmod, _ := http.ParseTime(s.getLastmodified().Format(http.TimeFormat))
@@ -63,6 +64,7 @@ func (s *Service) feedsNotModified(req *http.Request) bool {
 
 	return false
 }
+*/
 
 func (s *Service) feedlist(w http.ResponseWriter, req *http.Request) {
 	s.recordActivity()
@@ -216,7 +218,7 @@ func (s *Service) crudfeedPost(w http.ResponseWriter, req *http.Request) {
 				f.Scrape = scr
 				f.mu.Unlock()
 				s.feedlistCommon(w, f.Title(), logger)
-				fmt.Fprintf(w, `<div hx-get="/items?url=%s" hx-trigger="load" hx-target="#items"></div>`, url.QueryEscape(f.URL))
+				fmt.Fprintf(w, `<div hx-get="items?url=%s" hx-trigger="load" hx-target="#items"></div>`, url.QueryEscape(f.URL))
 			} else {
 				fmt.Fprint(w, `Not found.`)
 			}
@@ -231,7 +233,7 @@ func (s *Service) crudfeedPost(w http.ResponseWriter, req *http.Request) {
 		feed.Init()
 		s.feeds.addFeed(feed, s.readLut, s)
 
-		fmt.Fprintf(w, `<div hx-get="/items?url=%s" hx-trigger="load" hx-target="#items"></div>`, url.QueryEscape(feed.URL))
+		fmt.Fprintf(w, `<div hx-get="items?url=%s" hx-trigger="load" hx-target="#items"></div>`, url.QueryEscape(feed.URL))
 	}
 	// something may have changed, so save it.
 	if err := s.feeds.saveFeedsFile(); err != nil {

@@ -11,7 +11,7 @@
         </span>
       </div>
       <div class="col col-sm-4 d-flex flex-row-reverse">
-        <form hx-post="/items?url={{.URL | urlquery}}"
+        <form hx-post="items?url={{.URL | urlquery}}"
               hx-target="#items"
               hx-indicator="#feedspinner">
         {{- range $idx, $item := .Items -}}
@@ -27,7 +27,7 @@
               Mark All Read</small>
           </button>
         </form>&nbsp;<button
-          hx-get="/crudfeed?feed={{.ID}}"
+          hx-get="crudfeed?feed={{.ID}}"
           hx-target="#items"
           hx-swap="innerHTML"
           hx-indicator="#feedspinner"
@@ -74,7 +74,7 @@
             </div>
           </div>
           <hr class="w-100" />
-          <div hx-get="/item?id={{$item.ID}}&url={{$.URL | urlquery}}"
+          <div hx-get="item?id={{$item.ID}}&url={{$.URL | urlquery}}"
                hx-swap="outerHTML"
                hx-trigger="intersect once"
                class="summary">
