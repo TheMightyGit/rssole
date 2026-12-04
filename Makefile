@@ -64,3 +64,8 @@ deploymalcolm:
 	GOOS=linux make build
 	scp rssole malcolm.local:.
 	ssh malcolm.local "nohup ./rssole 2>rssole.out 1>rssole.out &"
+
+deploydroplet:
+	GOOS=linux make build
+	scp rssole root@165.232.38.193:rssole.new
+	ssh root@165.232.38.193 "service rssole stop; sleep 2 && mv rssole.new rssole && service rssole start && sleep 2 && service rssole status"
