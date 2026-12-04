@@ -67,5 +67,5 @@ deploymalcolm:
 
 deploydroplet:
 	GOOS=linux make build
-	scp rssole root@165.232.38.193:rssole.new
-	ssh root@165.232.38.193 "service rssole stop; sleep 2 && mv rssole.new rssole && service rssole start && sleep 2 && service rssole status"
+	scp rssole root@165.232.38.193:rssole.upload
+	ssh root@165.232.38.193 "service rssole stop; sleep 2 && mv rssole.upload /home/rssole/rssole && chown rssole:rssole /home/rssole/rssole && service rssole start && sleep 2 && service rssole status"
