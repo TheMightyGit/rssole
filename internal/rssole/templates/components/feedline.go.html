@@ -1,6 +1,6 @@
 {{define "components/feedline"}}
   <span>
-    <span class="badge {{if gt .UnreadItemCount 0}}bg-danger{{else}}bg-secondary{{end}}">{{.UnreadItemCount}}</span>
+    <span class="badge {{if gt .UnreadItemCount 0}}bg-danger{{else}}bg-secondary{{end}}">{{.UnreadItemCount}}<span class="visually-hidden"> unread</span></span>
   </span>
   &nbsp;
   {{if .HasRecentError}}<i class="bi-exclamation-triangle-fill text-warning" title="Last update failed"></i>&nbsp;{{end}}
@@ -9,6 +9,6 @@
   </span>
   &nbsp;
   <span>
-    <div class="htmx-indicator spinner-border spinner-border-sm" role="status"></div>
+    <span class="htmx-indicator spinner-border spinner-border-sm" aria-hidden="true"></span>
   </span>
 {{end}}

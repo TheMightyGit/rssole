@@ -23,7 +23,7 @@
             hx-target="#items"
             hx-swap="innerHTML"
             class="h-100 btn btn-primary p-1 text-nowrap"><small>
-              <i class="bi-check2-square"></i>
+              <i class="bi-check2-square" aria-hidden="true"></i>
               Mark All Read</small>
           </button>
         </form>&nbsp;<button
@@ -33,7 +33,7 @@
           hx-indicator="#feedspinner"
           class="h-100 btn btn-warning p-1 text-nowrap">
           <small>
-          <i class="bi-pencil-fill"></i>
+          <i class="bi-pencil-fill" aria-hidden="true"></i>
           Edit
           </small>
         </button>
@@ -45,11 +45,11 @@
   {{range $idx, $item := .Items}}
   <div class="accordion-item">
       <h2 class="accordion-header">
-        <div class="p-2 accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{$idx}}" aria-expanded="true" aria-controls="collapse{{$idx}}">
-          <div id="content{{$item.ID}}" class="w-100">
+        <button class="p-2 accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{$idx}}" aria-expanded="false" aria-controls="collapse{{$idx}}">
+          <span id="content{{$item.ID}}" class="w-100">
             {{template "components/itemline" $item}}
-          </div>
-        </div>
+          </span>
+        </button>
       </h2>
 
       <div id="collapse{{$idx}}" class="accordion-collapse collapse">
@@ -57,7 +57,7 @@
           <div class="w-100 d-flex justify-content-between">
             {{if $item.Link}}
             <div class="me-3">
-              <a href="{{$item.Link}}" class="icon-link mr-1 text-nowrap" target="_new" alt="go to story"><i class="bi-box-arrow-up-right"></i>&nbsp;link</a>
+              <a href="{{$item.Link}}" class="icon-link mr-1 text-nowrap" target="_new" aria-label="Open story link"><i class="bi-box-arrow-up-right" aria-hidden="true"></i>&nbsp;link</a>
             </div>
             {{end}}
             {{if $item.Categories}}

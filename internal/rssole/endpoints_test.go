@@ -115,6 +115,8 @@ func TestIndex(t *testing.T) {
 	for _, expectedToFind := range []string{
 		"<html",
 		"<body",
+		`aria-label="Settings"`,
+		`aria-label="Add feed"`,
 	} {
 		if !strings.Contains(rr.Body.String(), expectedToFind) {
 			t.Errorf("handler returned page without expected content: got %v could not find '%v'",
@@ -148,6 +150,7 @@ func TestFeedlist(t *testing.T) {
 	for _, expectedToFind := range []string{
 		"Woo Feed!",
 		"Yay Feed!",
+		`<button type="button" id="feed`,
 	} {
 		if !strings.Contains(rr.Body.String(), expectedToFind) {
 			t.Errorf("handler returned page without expected content: got %v could not find '%v'",
@@ -243,6 +246,10 @@ func TestItemsGet(t *testing.T) {
 		"Mark All Read",
 		"Story 1 Title",
 		"Story 1 Description",
+		`<button class="p-2 accordion-button collapsed"`,
+		`aria-expanded="false"`,
+		`aria-controls="collapse0"`,
+		`id="collapse0"`,
 		"http://example.com/story/1",
 	} {
 		if !strings.Contains(rr.Body.String(), expectedToFind) {
@@ -348,6 +355,12 @@ func TestCrudFeed_Get(t *testing.T) {
 	if status := rr.Code; status != http.StatusOK {
 		t.Errorf("handler returned wrong status code: got %v want %v",
 			status, http.StatusOK)
+	}
+
+	for _, id := range []string{"formUrl", "formName", "formCategory", "formScrapeUrl", "formScrapeName", "formScrapeCategory"} {
+		if strings.Count(rr.Body.String(), `id="`+id+`"`) != 1 || !strings.Contains(rr.Body.String(), `for="`+id+`"`) {
+			t.Errorf("expected one labelled input with id %q", id)
+		}
 	}
 }
 
