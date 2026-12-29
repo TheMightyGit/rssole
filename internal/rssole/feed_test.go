@@ -8,6 +8,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 )
 
@@ -205,6 +206,15 @@ func TestUpdate_InvalidScrape(t *testing.T) {
 	if feed.feed != nil {
 		t.Fatal("expected feed to be nil")
 	}
+}
+
+func TestStopTickedUpdateImmediately(t *testing.T) {
+	synctest.Test(t, func(*testing.T) {
+		f := &feed{lastPolled: time.Now()}
+		f.Init()
+		f.StartTickedUpdate(time.Hour, &feedTestReadCache{}, &feedTestActivityTracker{})
+		f.StopTickedUpdate()
+	})
 }
 
 func TestStartTickedUpdate(t *testing.T) {

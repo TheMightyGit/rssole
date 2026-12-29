@@ -310,13 +310,14 @@ func (f *feed) StartTickedUpdate(updateTime time.Duration, readCache ReadCache, 
 	f.updateCh = make(chan struct{}, 1)
 	f.updatePeriod = updateTime
 
-	// Single goroutine handles all updates for this feed
+	// Keep this run's channels even if StopTickedUpdate clears the feed fields.
+	ticks, stop, updates := f.ticker.C, f.stopCh, f.updateCh
 	go func() {
 		for {
 			select {
-			case <-f.stopCh:
+			case <-stop:
 				return
-			case <-f.ticker.C:
+			case <-ticks:
 				if activity.IsIdle() {
 					f.log.Info("Skipping update, no active clients")
 
@@ -324,7 +325,7 @@ func (f *feed) StartTickedUpdate(updateTime time.Duration, readCache ReadCache, 
 				}
 
 				f.doUpdate()
-			case <-f.updateCh:
+			case <-updates:
 				f.doUpdate()
 			}
 		}
